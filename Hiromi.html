@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond the Sky | Hiromi Pérez Jiménez</title>
+
+  <style>
+    :root {
+      --dark: #0C0420;
+      --plum: #5D3C64;
+      --mauve: #7B466A;
+      --rose: #9F6496;
+      --blush: #D391B0;
+      --soft: #F8F4F7;
+      --white: #FFFFFF;
+      --gray: #E9E3E8;
+      --text: #241627;
+      --gold: #C8A96A;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--soft);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(12, 4, 32, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(211, 145, 176, 0.35);
+    }
+
+    nav {
+      max-width: 1260px;
+      margin: auto;
+      padding: 16px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--white);
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--blush);
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu li {
+      position: relative;
+    }
+
+    .menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: 0.3s ease;
+    }
+
+    .menu a:hover {
+      color: var(--blush);
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 30px;
+      left: 0;
+      min-width: 245px;
+      background: var(--white);
+      padding: 13px;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(12, 4, 32, 0.25);
+    }
+
+    .dropdown a {
+      color: var(--dark);
+      display: block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .dropdown a:hover {
+      background: var(--soft);
+      color: var(--mauve);
+    }
+
+    .menu li:hover .dropdown {
+      display: block;
+    }
+
+    section {
+      max-width: 1260px;
+      margin: auto;
+      padding: 105px 7%;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding-top: 150px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .tag {
+      color: var(--mauve);
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.6rem);
+      line-height: 0.95;
+      color: var(--dark);
+      margin-bottom: 26px;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: var(--rose);
+    }
+
+    h2 {
+      color: var(--plum);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+      letter-spacing: -1px;
+    }
+
+    h3 {
+      color: var(--dark);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    p {
+      color: #403447;
+      font-size: 1.03rem;
+    }
+
+    .hero p {
+      font-size: 1.18rem;
+      max-width: 700px;
+    }
+
+    .quote {
+      border-left: 5px solid var(--gold);
+      padding-left: 20px;
+      margin: 26px 0;
+      color: var(--plum);
+      font-size: 1.14rem;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 900;
+      display: inline-block;
+      transition: 0.3s ease;
+    }
+
+    .primary {
+      background: var(--plum);
+      color: var(--white);
+    }
+
+    .secondary {
+      border: 2px solid var(--mauve);
+      color: var(--plum);
+      background: transparent;
+    }
+
+    .gold {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(93, 60, 100, 0.25);
+    }
+
+    .hero-image {
+      min-height: 540px;
+      border-radius: 40px;
+      background:
+        linear-gradient(rgba(12, 4, 32, 0.06), rgba(93, 60, 100, 0.34)),
+        url("img5.jpeg");
+      background-size: cover;
+      background-position: center;
+      border: 3px solid rgba(211, 145, 176, 0.6);
+      box-shadow: 0 25px 65px rgba(12, 4, 32, 0.28);
+    }
+
+    .section-intro {
+      max-width: 850px;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: 28px;
+      border: 1px solid var(--gray);
+      box-shadow: 0 18px 42px rgba(12, 4, 32, 0.08);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--blush);
+      box-shadow: 0 25px 55px rgba(93, 60, 100, 0.18);
+    }
+
+    .number {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+
+    .dark-section {
+      background: linear-gradient(135deg, var(--dark), var(--plum));
+      color: var(--white);
+      border-radius: 42px;
+      padding: 70px;
+      box-shadow: 0 25px 60px rgba(12, 4, 32, 0.25);
+    }
+
+    .dark-section h2,
+    .dark-section h3 {
+      color: var(--white);
+    }
+
+    .dark-section p,
+    .dark-section li {
+      color: var(--gray);
+    }
+
+    .dark-section .card h3 {
+      color: var(--dark);
+    }
+
+    .dark-section .card p {
+      color: #403447;
+    }
+
+    .statement-box {
+      background: var(--white);
+      padding: 55px;
+      border-radius: 34px;
+      box-shadow: 0 20px 50px rgba(12, 4, 32, 0.08);
+      margin-top: 30px;
+    }
+
+    .statement-box p {
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .resume-panel {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 28px;
+      padding: 30px;
+    }
+
+    .resume-panel ul {
+      margin-left: 18px;
+      margin-top: 12px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 28px;
+      margin-top: 40px;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(12, 4, 32, 0.10);
+      border: 1px solid var(--gray);
+      transition: 0.3s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 60px rgba(93, 60, 100, 0.22);
+      border-color: var(--blush);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 315px;
+      object-fit: cover;
+    }
+
+    .gallery-card h3 {
+      padding: 22px 22px 5px;
+      color: var(--plum);
+    }
+
+    .gallery-card p {
+      padding: 0 22px 25px;
+      color: #403447;
+    }
+
+    .video-box {
+      aspect-ratio: 16 / 9;
+      background:
+        linear-gradient(rgba(12, 4, 32, 0.25), rgba(93, 60, 100, 0.45)),
+        url("https://img.youtube.com/vi/OJkq7rG1Xks/maxresdefault.jpg");
+      background-size: cover;
+      background-position: center;
+      border-radius: 32px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 40px;
+      border: 2px solid rgba(255,255,255,0.22);
+      margin-top: 30px;
+    }
+
+    .video-box h3 {
+      color: var(--white);
+      font-size: 2rem;
+    }
+
+
+    .video-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .play-button {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      background: rgba(255,255,255,0.92);
+      color: var(--plum);
+      font-size: 2.2rem;
+      box-shadow: 0 18px 45px rgba(12, 4, 32, 0.32);
+      transition: 0.3s ease;
+    }
+
+    .video-link:hover .play-button {
+      transform: scale(1.08);
+    }
+
+    .contact-box {
+      background: var(--white);
+      padding: 45px;
+      border-radius: 34px;
+      box-shadow: 0 20px 50px rgba(12, 4, 32, 0.08);
+    }
+
+    footer {
+      text-align: center;
+      padding: 45px 7%;
+      background: var(--dark);
+    }
+
+    footer p {
+      color: var(--gray);
+    }
+
+    a {
+      color: var(--mauve);
+    }
+
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--blush), var(--rose));
+      z-index: 1200;
+      box-shadow: 0 0 18px rgba(211, 145, 176, 0.65);
+    }
+
+    .flight-line {
+      width: 100%;
+      max-width: 760px;
+      height: 2px;
+      margin: 28px 0 0;
+      background: linear-gradient(90deg, var(--gold), rgba(211, 145, 176, 0.4), transparent);
+      position: relative;
+      overflow: visible;
+      border-radius: 999px;
+    }
+
+    .flight-line::after {
+      content: "✈";
+      position: absolute;
+      top: -18px;
+      left: 0;
+      color: var(--gold);
+      font-size: 1.1rem;
+      animation: flightMove 7s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px rgba(200, 169, 106, 0.45));
+    }
+
+    @keyframes flightMove {
+      0% { left: 0%; transform: translateY(0) rotate(3deg); opacity: 0.55; }
+      50% { left: 72%; transform: translateY(-5px) rotate(7deg); opacity: 1; }
+      100% { left: 0%; transform: translateY(0) rotate(3deg); opacity: 0.55; }
+    }
+
+    .micro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(211, 145, 176, 0.45);
+      color: var(--plum);
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(12, 4, 32, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        flex-direction: column;
+      }
+
+      .menu {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .dropdown {
+        position: static;
+        margin-top: 10px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .hero-image {
+        min-height: 430px;
+      }
+
+      .resume-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dark-section,
+      .statement-box,
+      .contact-box {
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="scroll-progress"></div>
+
+<header>
+  <nav>
+    <div class="logo">Beyond <span>the Sky</span></div>
+    <ul class="menu">
+      <li><a href="#home">Home</a></li>
+      <li>
+        <a href="#journey">My Journey</a>
+        <div class="dropdown">
+          <a href="#resume">Resume / CV</a>
+          <a href="#statement">Personal Statement</a>
+          <a href="#international">International Experience</a>
+        </div>
+      </li>
+      <li>
+        <a href="#portfolio">Portfolio</a>
+        <div class="dropdown">
+          <a href="#work">Relevant Work</a>
+          <a href="#excellence">Leadership & Excellence</a>
+          <a href="#interests">Personal Interests</a>
+        </div>
+      </li>
+      <li><a href="#video">Admissions Video</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <div class="tag">Future Pilot • High School Student • Global Learner</div>
+    <h1>Beyond <span>the Sky</span></h1>
+
+    <p>
+      Welcome to the professional portfolio of Hiromi Pérez Jiménez, a high school student with a strong goal of becoming a professional pilot. This website presents my academic journey, leadership experiences, personal statement, relevant work, international growth, and future aspirations in aviation.
+    </p>
+
+    <div class="quote">
+      “Every challenge has become part of the runway preparing me to reach higher.”
+    </div>
+
+    <div class="micro-badge">Flight Path in Progress • Built with Purpose</div>
+    <div class="flight-line"></div>
+
+    <div class="buttons">
+      <a href="#statement" class="btn primary">Read My Story</a>
+      <a href="https://canva.link/6p7z2yyxly9f7bl" target="_blank" class="btn gold">View Professional Resume</a>
+      <a href="#excellence" class="btn secondary">View Achievements</a>
+    </div>
+  </div>
+
+  <div class="hero-image"></div>
+</section>
+
+<section id="journey">
+  <h2>Purpose, Growth, and Aviation</h2>
+  <p class="section-intro">
+    I am preparing myself for aviation through discipline, responsibility, courage, communication skills, and a clear vision for the future. I am not a pilot yet, but every academic, leadership, service, and international experience is helping me build the character and habits required for that goal.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Career Goal</h3>
+      <p>To become a professional pilot and pursue excellence in aviation through discipline, technical preparation, and continuous learning.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Academic Identity</h3>
+      <p>I am a high school student building a strong foundation through academic work, presentations, leadership experiences, and personal growth.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Core Values</h3>
+      <p>Resilience, discipline, curiosity, responsibility, ambition, leadership, faith, and the courage to step outside my comfort zone.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">04</div>
+      <h3>Global Perspective</h3>
+      <p>My experience studying French abroad helped me become more independent, adaptable, confident, and open to new cultures.</p>
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="dark-section">
+    <h2>Resume / CV</h2>
+    <p>
+      My professional resume is available online for universities, admissions officers, scholarship committees, and aviation-related opportunities to review.
+    </p>
+
+    <div class="resume-grid">
+      <div class="resume-panel">
+        <h3>Professional Objective</h3>
+        <p>To prepare for a future career as a professional pilot by strengthening my academic discipline, leadership skills, language abilities, and technical mindset.</p>
+      </div>
+
+      <div class="resume-panel">
+        <h3>Skills & Strengths</h3>
+        <ul>
+          <li>Public speaking and presentations</li>
+          <li>Leadership through service and participation</li>
+          <li>Adaptability in international environments</li>
+          <li>Responsibility, discipline, and perseverance</li>
+          <li>Communication, teamwork, and initiative</li>
+        </ul>
+      </div>
+
+      <div class="resume-panel">
+        <h3>Academic Interests</h3>
+        <ul>
+          <li>Aviation and professional pilot training</li>
+          <li>Science, technology, and innovation</li>
+          <li>Languages and cultural exchange</li>
+          <li>Research, communication, and leadership</li>
+        </ul>
+      </div>
+
+      <div class="resume-panel">
+        <h3>Resume Access</h3>
+        <p>Click the button below to view my professional resume.</p>
+        <div class="buttons">
+          <a href="https://canva.link/6p7z2yyxly9f7bl" target="_blank" class="btn gold">View Professional Resume</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="statement">
+  <h2>Personal Statement</h2>
+  <h3>Turning Challenges into Purpose Through Leadership and Resilience</h3>
+
+  <div class="statement-box">
+    <p>The moment the plane touched the ground, I realized that everything I thought I knew about myself was about to change. Traveling to another country to practice French was not just a dream fulfilled; it was the beginning of discovering who I could become. This trip was one of my greatest achievements because I had worked hard to feel confident in myself and to believe that I was capable of becoming someone successful in my own way. I knew I deserved this opportunity, but I also understood it would not come easily.</p>
+
+    <p>My mom has always told me, “If you want something, fight for it yourself.” So I took the first steps on my own. I researched programs, wrote emails, asked questions about destinations and languages, and pushed myself to take initiative. When my parents saw how committed I was, they began to support me more. My dad, however, was afraid. He did not want me to go because he worried I would be alone, but I trusted that this experience had a purpose.</p>
+
+    <p>At the beginning, I was focused only on learning. I wanted to explore new places, understand a different culture, and grow academically. Making friends was not something I expected or even cared about much. I have never been someone who needs many people around; I have always found comfort in being dedicated and focused. My main goal was to improve my French and take advantage of every learning opportunity that came my way.</p>
+
+    <p>Everything changed once I arrived in Canada.</p>
+
+    <p>During the first week, I stayed within my routine, attending classes and completing activities. But by the second week, something shifted. I allowed myself to open up, and unexpectedly, I met a group of very extroverted people who slowly became my friends. Walking through the streets with them, sharing experiences, and learning about their cultures made me realize how much my world was expanding.</p>
+
+    <p>I also learned how to become more independent. Being far from home meant making decisions on my own, managing my time responsibly, and adapting to situations that were completely new to me. Although there were moments when I missed my family and felt uncertain, each challenge helped me become stronger and more confident. Little by little, I discovered abilities that I did not know I had.</p>
+
+    <p>In that moment, I understood why people always talk about connections and opportunities. If you do not overcome your fear, you lose more than you think—you lose the chance to grow, to move forward, and to succeed. Not to shine in front of others, but to look at yourself in the mirror and be amazed by your own light and the person you are becoming.</p>
+
+    <p>This journey was not easy, emotionally or financially, but it taught me resilience, leadership, and respect. I was not driven by discomfort, but by a constant desire to grow. In the process, I built a new path for myself, one that allowed me to reach higher in friendships, expand my social world, and deepen my knowledge in ways I had never imagined.</p>
+
+    <p>The experience also taught me that leadership does not always mean leading a group. Sometimes leadership means having the courage to take the first step, believing in yourself when others are unsure, and remaining committed to your goals despite obstacles. Through this journey, I learned that resilience and determination can transform challenges into opportunities for personal growth.</p>
+
+    <p>Now, I feel that everything is possible. I understand that money is important, but I also believe that one day my knowledge, my effort, and my discipline will be enough to open every door I need. I am ready to continue growing, taking opportunities, and building a future where I can succeed not only for others, but for myself.</p>
+
+    <p><strong>Hiromi Pérez Jiménez</strong></p>
+  </div>
+</section>
+
+<section id="international">
+  <div class="dark-section">
+    <h2>International Experience</h2>
+    <p>
+      My international experiences helped me grow beyond the classroom by strengthening my independence, communication, cultural awareness, and adaptability. These qualities connect directly with aviation because pilots must interact with people from different backgrounds, remain confident in unfamiliar environments, and communicate clearly across cultures.
+    </p>
+
+    <div class="gallery">
+      <div class="gallery-card">
+        <img src="img2.jpeg" alt="French Studies Abroad Certificate">
+        <h3>French Studies Abroad Certificate</h3>
+        <p>Successfully completed a French language program abroad, strengthening independence, adaptability, intercultural communication, and global awareness.</p>
+      </div>
+
+      <div class="gallery-card">
+        <img src="img15.jpeg" alt="Cultural Immersion in Canada">
+        <h3>Cultural Immersion in Canada</h3>
+        <p>Educational and cultural experiences in Canada expanded my global perspective, encouraged adaptability, and strengthened my understanding of different communities and lifestyles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Relevant Work</h2>
+  <p class="section-intro">
+    My academic work and projects show my preparation, curiosity, communication, and commitment to growth.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="number">A</div>
+      <h3>Aviation Career Research</h3>
+      <p>Research connected to aviation schools, pilot training, technical preparation, and future professional opportunities.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">B</div>
+      <h3>Digital Footprint Project</h3>
+      <p>A project focused on professional identity, responsible online presence, and personal branding for academic and career goals.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">C</div>
+      <h3>Academic Presentations</h3>
+      <p>Presentations and school projects that demonstrate communication, organization, research, and critical thinking.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">D</div>
+      <h3>Future Projects</h3>
+      <p>A prepared space for upcoming assignments, aviation-related work, admissions materials, and portfolio evidence.</p>
+    </div>
+  </div>
+</section>
+
+<section id="excellence">
+  <div class="dark-section">
+    <h2>Leadership, Service & Academic Excellence</h2>
+
+    <p>
+      My growth has been shaped by experiences that required courage, discipline, communication, teamwork, service, and responsibility. These achievements highlight language learning, public speaking, leadership, music, safety training, health, mentoring, athletics, and international growth.
+    </p>
+
+    <div class="gallery">
+      <div class="gallery-card">
+        <img src="img1.jpeg" alt="Social Skills & Building Connections">
+        <h3>Social Skills & Building Connections</h3>
+        <p>Meaningful experiences meeting people from different backgrounds helped me strengthen communication skills, build friendships, and develop confidence in diverse social environments.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img2.jpeg" alt="French Studies Abroad Certificate">
+        <h3>French Studies Abroad Certificate</h3>
+        <p>Successfully completed a French language program abroad, strengthening independence, adaptability, intercultural communication, and global awareness.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img3.jpeg" alt="English Spelling Bee Competition">
+        <h3>English Spelling Bee Competition</h3>
+        <p>Participation in a national-level English Spelling Bee competition in Guadalajara demonstrated language proficiency, preparation, confidence, and academic dedication.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img4.jpeg" alt="Public Speaking and Leadership">
+        <h3>Public Speaking and Leadership</h3>
+        <p>Delivered a school presentation focused on inclusion and belonging, strengthening public speaking, leadership, confidence, and communication skills.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img5.jpeg" alt="Speaking With Purpose">
+        <h3>Speaking With Purpose</h3>
+        <p>Academic communication experience that enhanced my ability to express ideas clearly, engage audiences, and speak with confidence in formal environments.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img6.jpeg" alt="Artistic Expression Through Music">
+        <h3>Artistic Expression Through Music</h3>
+        <p>Musical performance experience that developed creativity, discipline, emotional expression, confidence, and stage presence.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img7.jpeg" alt="Guidance and Advocacy for Young Women">
+        <h3>Guidance and Advocacy for Young Women</h3>
+        <p>Educational presentation focused on self-esteem, emotional well-being, and personal growth, strengthening empathy, mentorship, and communication.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img8.jpeg" alt="English Language Achievement">
+        <h3>English Language Achievement</h3>
+        <p>Academic language achievement that reflects preparation, discipline, communication skills, and commitment to continuous learning.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img9.jpeg" alt="Faith-Based Leadership and Service">
+        <h3>Faith-Based Leadership and Service</h3>
+        <p>Active involvement in youth leadership, community service, teamwork, responsibility, and character development through organized programs.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img10.jpeg" alt="Honor Guard Leadership">
+        <h3>Honor Guard Leadership</h3>
+        <p>Honor Guard participation strengthened discipline, precision, responsibility, respect, teamwork, and professionalism while representing my institution.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img11.jpeg" alt="Adventurous Skills & Personal Growth">
+        <h3>Adventurous Skills & Personal Growth</h3>
+        <p>Outdoor and recreational experiences strengthened resilience, adaptability, confidence, problem-solving skills, and personal growth.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img14.jpeg" alt="Educational Leadership">
+        <h3>Educational Leadership</h3>
+        <p>Working with children developed patience, leadership, communication, organization, and mentoring skills.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img16.jpeg" alt="Basic Rescue & First Aid Training">
+        <h3>Basic Rescue & First Aid Training</h3>
+        <p>Practical rescue and first aid training strengthened safety awareness, emergency preparedness, teamwork, and the ability to remain calm under pressure.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img17.jpeg" alt="School Sports Competition">
+        <h3>School Sports Competition</h3>
+        <p>Participation in school athletic competitions strengthened teamwork, perseverance, discipline, sportsmanship, and commitment to collective goals.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img18.jpeg" alt="Mentoring Children Through Education and Service">
+        <h3>Mentoring Children Through Education and Service</h3>
+        <p>Volunteered in educational activities that supported children through creative learning, mentorship, patience, and community service.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="img19.jpeg" alt="Health Awareness Champion">
+        <h3>Health Awareness Champion</h3>
+        <p>Earned first place in my category during a community health race, demonstrating commitment to wellness, perseverance, healthy living, and personal achievement.</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      “Excellence is not a single achievement, but the result of consistently choosing growth, discipline, leadership, and service.”
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <h2>Personal Interests</h2>
+  <p class="section-intro">
+    My interests reflect the person I am becoming: someone passionate about aviation, learning, leadership, travel, culture, science, communication, faith, and meaningful personal growth.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Aviation</h3>
+      <p>I am inspired by the responsibility, precision, discipline, and courage required in aviation.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Languages and Culture</h3>
+      <p>I enjoy learning languages and discovering cultures because they expand my perspective and communication skills.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Leadership and Service</h3>
+      <p>I value helping others, taking initiative, and growing through responsibility and community involvement.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">04</div>
+      <h3>Science and Technology</h3>
+      <p>I am interested in the technical and innovative side of aviation, transportation, and future opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="dark-section">
+    <h2>Admissions Video</h2>
+    <p>
+      This section features my admissions video, where I introduce myself, share my goals, and explain why I aspire to pursue a future in aviation.
+    </p>
+
+    <a class="video-link" href="https://youtu.be/OJkq7rG1Xks" target="_blank" rel="noopener noreferrer" aria-label="Open admissions video on YouTube">
+      <div class="video-box">
+        <div>
+          <div class="play-button">▶</div>
+          <h3>Watch My Admissions Video</h3>
+          <p>Click the cover image to open the video on YouTube.</p>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-box">
+    <p>
+      Thank you for visiting my professional portfolio. This website was created to share my academic journey, personal growth, values, and future goals with universities, aviation schools, scholarship committees, and anyone interested in learning more about my path.
+    </p>
+
+    <br>
+
+    <p><strong>Name:</strong> Hiromi Pérez Jiménez</p>
+    <p><strong>Email:</strong> <a href="mailto:hiromi.jimenez09@gmail.com">hiromi.jimenez09@gmail.com</a></p>
+    <p><strong>Current Academic Stage:</strong> High School Student</p>
+    <p><strong>Career Goal:</strong> Future Professional Pilot</p>
+
+    <div class="buttons">
+      <a href="mailto:hiromi.jimenez09@gmail.com" class="btn primary">Contact Me</a>
+      <a href="https://canva.link/6p7z2yyxly9f7bl" target="_blank" class="btn secondary">View Professional Resume</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Beyond the Sky | Hiromi Pérez Jiménez</p>
+</footer>
+
+
+<script>
+  const progressBar = document.querySelector('.scroll-progress');
+
+  function updateProgressBar() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+  }
+
+  window.addEventListener('scroll', updateProgressBar);
+  window.addEventListener('load', updateProgressBar);
+</script>
+
+</body>
+</html>
